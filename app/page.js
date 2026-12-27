@@ -572,20 +572,26 @@ export default function Task() {
         {screen === "delegate" && (
           <section>
             <h2>{TASK_TITLE}</h2>
-            <TaskBrief goal={TASK_GOAL} lead={TASK_LEAD}>
-              <RequirementsList />
-            </TaskBrief>
-            <h3>The seven laptops</h3>
-            <LaptopTable />
-            <h2>Who should compare the laptops and choose one?</h2>
-            <ChoiceGroup
-              name="delegation"
-              legend="Select one option."
-              choices={DELEGATION_CHOICES}
-              value={choice}
-              onChange={setChoice}
-            />
-            <ContinueButton disabled={!choice} onClick={submitDelegation} />
+            <div className="split">
+              <div className="split-info">
+                <TaskBrief goal={TASK_GOAL} lead={TASK_LEAD}>
+                  <RequirementsList />
+                </TaskBrief>
+                <h3>The seven laptops</h3>
+                <LaptopTable />
+              </div>
+              <div className="split-act">
+                <h2>Who should compare the laptops and choose one?</h2>
+                <ChoiceGroup
+                  name="delegation"
+                  legend="Select one option."
+                  choices={DELEGATION_CHOICES}
+                  value={choice}
+                  onChange={setChoice}
+                />
+                <ContinueButton disabled={!choice} onClick={submitDelegation} />
+              </div>
+            </div>
           </section>
         )}
 
@@ -637,19 +643,25 @@ export default function Task() {
         {screen === "choose" && (
           <section>
             <h2>Choose a laptop yourself</h2>
-            <TaskBrief goal={TASK_GOAL} lead={TASK_LEAD}>
-              <RequirementsList />
-            </TaskBrief>
-            <h3>The seven laptops</h3>
-            <LaptopTable />
-            <ChoiceGroup
-              name="laptop"
-              legend="Which laptop do you select?"
-              choices={LAPTOPS.map((l) => ({ code: l.id, label: l.name }))}
-              value={choice}
-              onChange={setChoice}
-            />
-            <ContinueButton disabled={!choice} onClick={submitChoose} />
+            <div className="split">
+              <div className="split-info">
+                <TaskBrief goal={TASK_GOAL} lead={TASK_LEAD}>
+                  <RequirementsList />
+                </TaskBrief>
+                <h3>The seven laptops</h3>
+                <LaptopTable />
+              </div>
+              <div className="split-act">
+                <ChoiceGroup
+                  name="laptop"
+                  legend="Which laptop do you select?"
+                  choices={LAPTOPS.map((l) => ({ code: l.id, label: l.name }))}
+                  value={choice}
+                  onChange={setChoice}
+                />
+                <ContinueButton disabled={!choice} onClick={submitChoose} />
+              </div>
+            </div>
           </section>
         )}
 
