@@ -19,6 +19,7 @@
   --font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --radius: 8px;
   --measure: 72ch;
+  --page: 1120px; /* width of the task inside the frame */
 }
 
 * {
@@ -51,7 +52,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px max(22px, calc((100% - 780px) / 2 + 22px));
+  padding: 12px max(22px, calc((100% - var(--page)) / 2 + 22px));
   border-bottom: 1px solid var(--rule);
   background: rgba(255, 255, 255, 0.97);
 }
@@ -120,7 +121,7 @@ h1 {
 }
 
 .content {
-  max-width: 780px;
+  max-width: var(--page);
   margin: 0 auto;
   padding: 28px 22px 56px;
 }
@@ -150,16 +151,6 @@ p {
   max-width: var(--measure);
   margin: 0 0 14px;
 }
-
-.intro {
-  margin-bottom: 30px;
-  padding: 14px 16px;
-  border-left: 3px solid var(--rule-strong);
-  color: var(--slate);
-  font-size: 15px;
-  background: var(--surface);
-}
-
 .hint {
   color: var(--slate);
   font-size: 15px;
@@ -230,6 +221,23 @@ p {
 
 .panel-body .requirements {
   border-top: 0;
+}
+
+/* Wide screens: the requirements sit in two columns to shorten the page. */
+@media (min-width: 900px) {
+  .brief .requirements {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .brief .requirement {
+    grid-template-columns: 150px 1fr;
+  }
+
+  .brief .requirement:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
 }
 
 /* ── Laptop table ───────────────────────────────────────────────────────── */
@@ -353,6 +361,21 @@ p {
   color: var(--signal-ink);
   font-size: 14px;
   font-weight: 500;
+}
+
+.working.is-done {
+  color: var(--ready);
+}
+
+.working.is-done .working-track {
+  background: #d6ebe3;
+}
+
+.working.is-done .working-bar {
+  left: 0;
+  width: 100%;
+  background: var(--ready);
+  animation: none;
 }
 
 .output .working {

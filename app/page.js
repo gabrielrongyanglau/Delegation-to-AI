@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CHATBOT_NAME,
   DELEGATION_CHOICES,
-  INTRO,
   LAPTOPS,
   LEVELS,
   OUTPUT_PANELS,
@@ -26,6 +25,9 @@ import {
 const THINKING_DELAY_MS = 1500;
 
 const POST_TYPE = "ai-delegation-task";
+
+// How long the comparison screen shows "In progress" before "Completed".
+const COMPARE_MS = 2000;
 
 // ─── Progress that survives a reload ─────────────────────────────────────────
 // A reload (refresh, a dropped frame, reopening the survey) must not restart the
@@ -244,10 +246,10 @@ function AgentMark({ size = 32 }) {
 }
 
 // The indeterminate line shown while the agent is working.
-function WorkingLine({ label = "Working" }) {
+function WorkingLine({ label = "Working", done = false, doneLabel = "Completed" }) {
   return (
-    <div className="working" role="status">
-      <span className="working-label">{label}</span>
+    <div className={`working${done ? " is-done" : ""}`} role="status">
+      <span className="working-label">{done ? doneLabel : label}</span>
       <span className="working-track" aria-hidden="true">
         <span className="working-bar" />
       </span>
@@ -278,11 +280,13 @@ function ContinueButton({ disabled, onClick, children = "Continue" }) {
 }
 
 // Plain-language agent status shown in the header.
-function statusFor(screen, delegation, loading) {
+function statusFor(screen, delegation, loading, compared) {
   if (loading) return { text: "Working", tone: "busy" };
   switch (screen) {
     case "working":
-      return { text: "Comparing laptops", tone: "busy" };
+      return compared
+        ? { text: "Comparison complete", tone: "ready" }
+        : { text: "Comparing laptops", tone: "busy" };
     case "output":
       if (delegation === "approve") return { text: "Waiting for your approval", tone: "ready" };
       if (delegation === "autonomous") return { text: "Selection finalised", tone: "ready" };
@@ -520,7 +524,16 @@ export default function Task() {
 
   const retry = () => lastStep && load(lastStep);
 
-  const status = statusFor(screen, data.delegation, loading);
+  // The comparison screen shows "In progress" for COMPARE_MS, then "Completed".
+  const [compared, setCompared] = useState(false);
+  useEffect(() => {
+    if (screen !== "working") return;
+    setCompared(false);
+    const t = setTimeout(() => setCompared(true), COMPARE_MS);
+    return () => clearTimeout(t);
+  }, [screen]);
+
+  const status = statusFor(screen, data.delegation, loading, compared);
   const outputScreen = revised ? "output_revised" : "output_first";
   const out = outputs[outputStep];
 
@@ -558,7 +571,6 @@ export default function Task() {
       <div className="content">
         {screen === "delegate" && (
           <section>
-            <p className="intro">{INTRO}</p>
             <h2>{TASK_TITLE}</h2>
             <TaskBrief goal={TASK_GOAL} lead={TASK_LEAD}>
               <RequirementsList />
@@ -579,12 +591,17 @@ export default function Task() {
 
         {screen === "working" && (
           <section>
-            <h2>The Decision Agent is comparing the laptops</h2>
+            <h2>
+              {compared
+                ? "The Decision Agent has compared the laptops"
+                : "The Decision Agent is comparing the laptops"}
+            </h2>
             <p>
-              It is checking each laptop against your five requirements. You can open the panels
-              below while it works, or select Continue when you are ready.
+              {compared
+                ? "It has checked each laptop against your five requirements. You can open the panels below, or select Continue when you are ready."
+                : "It is checking each laptop against your five requirements. You can open the panels below while it works, or select Continue when you are ready."}
             </p>
-            <WorkingLine label="In progress" />
+            <WorkingLine label="In progress" done={compared} />
             <Panels panels={PROGRESS_PANELS} screen="working" onOpen={openPanel} />
             <ContinueButton onClick={submitWorking} />
           </section>

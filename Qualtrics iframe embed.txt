@@ -27,11 +27,19 @@ empty values, ABOVE the block containing the task question:
 The README lists every code these fields can take.
 
 
-STEP 2: Add the iframe to the question
---------------------------------------
-Create a Text/Graphic question in the Study 6 block, after the AI Delegation
-Scale. Open the rich-text editor, switch to HTML view (the "<>" button), and
-paste:
+STEP 2: Add the instructions and the iframe
+-------------------------------------------
+The task page no longer shows its own introduction. Put it in Qualtrics
+instead, as the first Text/Graphic question in the task block:
+
+    You will complete a short purchase task with the Decision Agent, an actual
+    AI agent. It writes its own responses during the task, but it cannot access
+    other systems or buy anything. The products are fictional, and your choices
+    will not affect your payment. Please decide as you normally would.
+
+Then create a second Text/Graphic question below it, in the same block, for the
+task itself. Open the rich-text editor, switch to HTML view (the "<>" button),
+and paste:
 
 <iframe
   src="https://YOUR-APP.vercel.app/?rid=${e://Field/ResponseID}"
@@ -86,6 +94,24 @@ Qualtrics.SurveyEngine.addOnReady(function () {
     if (d.complete) question.showNextButton();
   });
 });
+
+
+STEP 4 (recommended): Widen the survey page
+-------------------------------------------
+The task lays out at up to 1120 px wide, but the iframe can only be as wide as
+the Qualtrics page around it, which many themes keep narrow. To widen it on
+computers while leaving phones unchanged, add this under Look & Feel -> Style
+-> Custom CSS (Classic and Flat layouts):
+
+@media (min-width: 1000px) {
+  .Skin .SkinInner { width: 90vw !important; max-width: 1200px !important; }
+  .Skin .QuestionText { max-width: 100% !important; }
+}
+
+Check the result in Preview on a laptop-sized screen. The Simple layout uses
+different page elements; if the CSS has no effect, switch the theme's layout
+to Classic or Flat, or leave the width as it is: the task still works, it is
+just taller.
 
 
 HOW THE DATA CAPTURE WORKS

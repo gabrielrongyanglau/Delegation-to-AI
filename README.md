@@ -94,7 +94,7 @@ delegation level (1 to 4); verification (opened `reasoning` or `details` on
 
 | File | Role |
 | --- | --- |
-| `lib/study.js` | All task content: intro, requirements, laptops, level wording, panels, agent outputs, rating anchors |
+| `lib/study.js` | All task content: requirements, laptops, level wording, panels, agent outputs, rating anchors |
 | `CHATBOT_PROMPT.txt` | The model's instructions: task briefing, shared style rules and one section per step. `#` lines are researcher notes and are stripped |
 | `app/api/chat/route.js` | Validates the request, builds the prompt, calls OpenAI, checks the reply |
 | `app/page.js` | The task screens, information panels, event log and relay to Qualtrics |
