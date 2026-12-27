@@ -32,10 +32,17 @@ STEP 2: Add the instructions and the iframe
 The task page no longer shows its own introduction. Put it in Qualtrics
 instead, as the first Text/Graphic question in the task block:
 
-    You will complete a short purchase task with the Decision Agent, an actual
-    AI agent. It writes its own responses during the task, but it cannot access
-    other systems or buy anything. The products are fictional, and your choices
-    will not affect your payment. Please decide as you normally would.
+    This is a simulated purchase task. Imagine that you need to buy a laptop
+    for remote work and an online course.
+
+    You will work with the Decision Agent, an AI agent made for this task. It
+    cannot access other systems or buy anything. The laptops are fictional, no
+    real purchase will be made, and your choices will not affect your payment.
+
+    If you want help from AI at any point, please use only the Decision Agent
+    provided. Do not use other AI tools, such as ChatGPT, during this task.
+
+    Please make your choices as you would if this were a real purchase.
 
 Then create a second Text/Graphic question below it, in the same block, for the
 task itself. Open the rich-text editor, switch to HTML view (the "<>" button),
