@@ -19,7 +19,7 @@
   --font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --radius: 8px;
   --measure: 72ch;
-  --page: 1120px; /* width of the task inside the frame */
+  --page: 1600px; /* widest the task grows inside the frame; it fills any narrower frame */
 }
 
 * {

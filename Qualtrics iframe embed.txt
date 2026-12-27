@@ -105,20 +105,29 @@ Qualtrics.SurveyEngine.addOnReady(function () {
 
 STEP 4 (recommended): Widen the survey page
 -------------------------------------------
-The task lays out at up to 1120 px wide, but the iframe can only be as wide as
-the Qualtrics page around it, which many themes keep narrow. To widen it on
-computers while leaving phones unchanged, add this under Look & Feel -> Style
--> Custom CSS (Classic and Flat layouts):
+The task fills whatever width its frame has (up to 1600 px), but the frame can
+only be as wide as the Qualtrics page around it, which Qualtrics keeps narrow.
+To widen it on computers while leaving phones unchanged, add this under
+Look & Feel -> Style -> Custom CSS.
+
+Simple layout (used by every Dynamic Theme):
 
 @media (min-width: 1000px) {
-  .Skin .SkinInner { width: 90vw !important; max-width: 1200px !important; }
+  #page #survey-canvas, #page #header-container, #page #logo-container,
+  #page #footer, #page #auto-advance-banner-container {
+    width: 95vw !important; max-width: 1600px !important;
+  }
+}
+
+Classic or Flat layout:
+
+@media (min-width: 1000px) {
+  .Skin .SkinInner { width: 95vw !important; max-width: 1600px !important; }
   .Skin .QuestionText { max-width: 100% !important; }
 }
 
-Check the result in Preview on a laptop-sized screen. The Simple layout uses
-different page elements; if the CSS has no effect, switch the theme's layout
-to Classic or Flat, or leave the width as it is: the task still works, it is
-just taller.
+Check the result in Preview on a laptop-sized screen; the survey editor always
+shows questions narrow.
 
 
 HOW THE DATA CAPTURE WORKS
